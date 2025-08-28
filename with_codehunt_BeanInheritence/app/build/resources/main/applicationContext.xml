@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans
+        https://www.springframework.org/schema/beans/spring-beans.xsd
+        http://www.springframework.org/schema/context
+        https://www.springframework.org/schema/context/spring-context.xsd">
+
+   <bean id="parentbean" abstract="true">
+               <property name="country" value="India"/>
+               <property name="pin" value="54565"/>
+               <property name="policy" value="gfdt"/>
+   </bean>
+
+<!--    =======================================================================================-->
+
+<!--    here we can see all property are common in each bean -->
+<!--    so we can make separete bean which have these property -->
+<!--    and we can inherit this property to another bean which reduce the line of code and increase readibility-->
+
+    <bean id="employee" class="org.example.Employee" parent="parentbean">
+<!--        <property name="country" value="India"/>-->
+<!--        <property name="pin" value="54565"/>-->
+<!--        <property name="policy" value="gfdt"/>-->
+    </bean>
+    <bean id="student" class="org.example.Student" parent="parentbean">
+<!--        <property name="country" value="India"/>-->
+<!--        <property name="pin" value="54565"/>-->
+<!--        <property name="policy" value="gfdt"/>-->
+    </bean>
+    <bean id="client" class="org.example.Client" parent="parentbean">
+<!--        <property name="country" value="India"/>-->
+<!--        <property name="pin" value="54565"/>-->
+<!--        <property name="policy" value="gfdt"/>-->
+    </bean>
+
+
+</beans>
